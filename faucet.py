@@ -159,6 +159,14 @@ def search_engine_headers(response):
     return response
 
 
+@app.after_request
+def faucet_cors_header(response):
+    """Let web pages read the faucet's reply, including the txid and rate-limit errors."""
+    if request.path == '/api/faucet':
+        response.headers['Access-Control-Allow-Origin'] = '*'
+    return response
+
+
 @app.route('/.well-known/<path:filename>')
 def wellKnownRoute(filename):
     assetid = filename[19:]
